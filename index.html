@@ -4,285 +4,299 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#090d1d">
-<title>Nova Ads - Mini Ad Platform</title>
+<title>Nova Ads - Premium Ad Platform</title>
+
+<!-- MONETAG SDK -->
+<script src="//libtl.com/sdk.js"
+ data-zone="12590690"
+ data-sdk="show_12590690"></script>
 
 <style>
 *{
-  margin:0;
-  padding:0;
-  box-sizing:border-box;
-  font-family:Arial,sans-serif;
+ margin:0;
+ padding:0;
+ box-sizing:border-box;
+ font-family:Arial,sans-serif;
 }
 
 body{
-  background:#090d1d;
-  color:#fff;
-  min-height:100vh;
-  background-image:
-    radial-gradient(at 10% 10%,#18234b 0,transparent 40%),
-    radial-gradient(at 90% 80%,#25134a 0,transparent 40%);
+ background:#090d1d;
+ color:white;
+ min-height:100vh;
+ background-image:
+ radial-gradient(at 10% 10%,#18234b,transparent 40%),
+ radial-gradient(at 90% 80%,#25134a,transparent 40%);
 }
 
 .container{
-  width:100%;
-  max-width:1100px;
-  margin:auto;
-  padding:20px;
+ max-width:1100px;
+ margin:auto;
+ padding:20px;
 }
 
 header{
-  display:flex;
-  justify-content:space-between;
-  align-items:center;
-  padding:15px 0 25px;
+ display:flex;
+ justify-content:space-between;
+ align-items:center;
+ padding:15px 0 25px;
 }
 
 .logo{
-  font-size:24px;
-  font-weight:900;
-  letter-spacing:1px;
+ font-size:25px;
+ font-weight:900;
+ letter-spacing:1px;
 }
 
 .logo span{
-  color:#8b7cff;
+ color:#927bff;
 }
 
 .status{
-  background:#123c32;
-  color:#42e5ac;
-  padding:8px 13px;
-  border-radius:30px;
-  font-size:12px;
+ background:#123c32;
+ color:#42e5ac;
+ padding:8px 13px;
+ border-radius:30px;
+ font-size:12px;
 }
 
 .hero{
-  padding:30px 25px;
-  border:1px solid #33365e;
-  border-radius:22px;
-  background:linear-gradient(120deg,#222d61,#39205d);
-  margin-bottom:22px;
-  box-shadow:0 15px 40px #0005;
+ padding:30px 25px;
+ border:1px solid #33365e;
+ border-radius:22px;
+ background:linear-gradient(120deg,#222d61,#39205d);
+ margin-bottom:22px;
+ box-shadow:0 15px 40px #0005;
 }
 
 .hero h1{
-  font-size:29px;
-  margin-bottom:10px;
+ font-size:28px;
+ margin-bottom:10px;
 }
 
 .hero p{
-  color:#c4c9e8;
-  line-height:1.6;
+ color:#c4c9e8;
+ line-height:1.6;
 }
 
 .stats{
-  display:grid;
-  grid-template-columns:repeat(3,1fr);
-  gap:15px;
-  margin-bottom:22px;
+ display:grid;
+ grid-template-columns:repeat(3,1fr);
+ gap:15px;
+ margin-bottom:22px;
 }
 
 .card{
-  background:#151b32;
-  border:1px solid #292f50;
-  padding:20px;
-  border-radius:17px;
+ background:#151b32;
+ border:1px solid #292f50;
+ padding:20px;
+ border-radius:17px;
 }
 
-.card .label{
-  color:#9ca6c8;
-  font-size:13px;
+.label{
+ color:#9ca6c8;
+ font-size:13px;
 }
 
 .card h2{
-  margin-top:12px;
-  font-size:26px;
+ margin-top:12px;
+ font-size:26px;
 }
 
-.card .symbol{
-  font-size:23px;
-  margin-bottom:12px;
+.symbol{
+ font-size:25px;
+ margin-bottom:12px;
 }
 
 .section-title{
-  font-size:19px;
-  margin:25px 0 15px;
+ font-size:19px;
+ margin:25px 0 15px;
 }
 
 .ad-box{
-  background:linear-gradient(145deg,#171f3a,#111629);
-  border:1px solid #343c64;
-  padding:25px;
-  border-radius:20px;
-  text-align:center;
+ background:linear-gradient(145deg,#171f3a,#111629);
+ border:1px solid #343c64;
+ padding:22px;
+ border-radius:20px;
+ text-align:center;
 }
 
 .ad-placeholder{
-  min-height:180px;
-  display:flex;
-  flex-direction:column;
-  align-items:center;
-  justify-content:center;
-  border:1px dashed #505a86;
-  border-radius:15px;
-  background:#0d1328;
-  margin-bottom:18px;
-  color:#aab5d6;
-  gap:12px;
+ min-height:180px;
+ display:flex;
+ flex-direction:column;
+ align-items:center;
+ justify-content:center;
+ border:1px dashed #505a86;
+ border-radius:15px;
+ background:#0d1328;
+ margin-bottom:18px;
+ color:#aab5d6;
+ gap:12px;
 }
 
 .ad-icon{
-  font-size:45px;
+ font-size:45px;
 }
 
 button{
-  border:none;
-  padding:14px 20px;
-  border-radius:12px;
-  font-size:15px;
-  font-weight:bold;
-  cursor:pointer;
-  transition:.2s;
+ border:none;
+ padding:14px 20px;
+ border-radius:12px;
+ font-size:15px;
+ font-weight:bold;
+ cursor:pointer;
+ transition:.2s;
 }
 
 button:active{
-  transform:scale(.97);
+ transform:scale(.97);
+}
+
+button:disabled{
+ opacity:.5;
+ cursor:not-allowed;
 }
 
 .primary{
-  color:white;
-  background:linear-gradient(100deg,#7164ff,#a04dff);
-  box-shadow:0 5px 20px #795cff44;
+ color:white;
+ background:linear-gradient(100deg,#7164ff,#a04dff);
+ box-shadow:0 5px 20px #795cff44;
 }
 
 .secondary{
-  color:white;
-  background:#242e50;
-  border:1px solid #424d77;
+ color:white;
+ background:#242e50;
+ border:1px solid #424d77;
 }
 
 .full{
-  width:100%;
+ width:100%;
 }
 
 .link-box{
-  display:flex;
-  gap:10px;
-  margin-top:15px;
+ display:flex;
+ gap:10px;
+ margin-top:15px;
 }
 
 .link-box input{
-  min-width:0;
-  flex:1;
-  background:#0c1328;
-  border:1px solid #343e66;
-  color:#fff;
-  border-radius:10px;
-  padding:12px;
+ min-width:0;
+ flex:1;
+ background:#0c1328;
+ border:1px solid #343e66;
+ color:white;
+ border-radius:10px;
+ padding:12px;
 }
 
 .history{
-  margin-top:20px;
-  background:#151b32;
-  border:1px solid #292f50;
-  border-radius:17px;
-  padding:20px;
+ margin-top:20px;
+ background:#151b32;
+ border:1px solid #292f50;
+ border-radius:17px;
+ padding:20px;
 }
 
 .history p{
-  color:#9ca6c8;
-  font-size:14px;
-  padding:15px 0;
+ color:#9ca6c8;
+ font-size:14px;
+ padding:12px 0;
 }
 
 footer{
-  text-align:center;
-  color:#7883a6;
-  padding:30px 0;
-  font-size:12px;
+ text-align:center;
+ color:#7883a6;
+ padding:30px 0;
+ font-size:12px;
 }
 
 .hidden{
-  display:none!important;
+ display:none!important;
 }
 
 #sharePage{
-  max-width:600px;
-  margin:60px auto;
-  padding:20px;
+ max-width:600px;
+ margin:60px auto;
+ padding:20px;
 }
 
 .share-card{
-  background:#151b32;
-  border:1px solid #353d67;
-  border-radius:22px;
-  padding:25px;
-  text-align:center;
+ background:#151b32;
+ border:1px solid #353d67;
+ border-radius:22px;
+ padding:25px;
+ text-align:center;
 }
 
 .share-card h2{
-  margin-bottom:15px;
+ margin-bottom:15px;
+}
+
+.notice{
+ font-size:12px;
+ color:#9ca6c8;
+ margin-top:14px;
+ line-height:1.6;
 }
 
 @media(max-width:600px){
-  .stats{
-    grid-template-columns:1fr 1fr;
-  }
-
-  .hero h1{
-    font-size:23px;
-  }
-
-  .container{
-    padding:15px;
-  }
-
-  .card{
-    padding:15px;
-  }
-
-  .link-box{
-    flex-direction:column;
-  }
+ .stats{
+  grid-template-columns:1fr 1fr;
+ }
+ .hero h1{
+  font-size:23px;
+ }
+ .container{
+  padding:15px;
+ }
+ .card{
+  padding:15px;
+ }
+ .link-box{
+  flex-direction:column;
+ }
 }
 </style>
 </head>
 
 <body>
 
+<!-- MAIN DASHBOARD -->
+
 <div id="dashboard" class="container">
 
 <header>
-  <div class="logo">NOVA <span>ADS</span></div>
-  <div class="status">● SYSTEM ONLINE</div>
+ <div class="logo">NOVA <span>ADS</span></div>
+ <div class="status">● ONLINE</div>
 </header>
 
 <section class="hero">
-  <h1>Welcome to Nova Ads 👋</h1>
-  <p>
-    Your modern advertisement platform.
-    Discover ads and share advertisement links.
-  </p>
+ <h1>Welcome to Nova Ads 👋</h1>
+ <p>
+ Your premium advertisement platform.
+ Watch advertisements and generate shareable links.
+ </p>
 </section>
 
 <div class="stats">
 
-  <div class="card">
-    <div class="symbol">👁️</div>
-    <div class="label">Total Views</div>
-    <h2 id="views">0</h2>
-  </div>
+ <div class="card">
+  <div class="symbol">👁️</div>
+  <div class="label">Total Views</div>
+  <h2 id="views">0</h2>
+ </div>
 
-  <div class="card">
-    <div class="symbol">🔗</div>
-    <div class="label">Links Created</div>
-    <h2 id="links">0</h2>
-  </div>
+ <div class="card">
+  <div class="symbol">🔗</div>
+  <div class="label">Links Created</div>
+  <h2 id="links">0</h2>
+ </div>
 
-  <div class="card">
-    <div class="symbol">▶️</div>
-    <div class="label">My Ad Visits</div>
-    <h2 id="visits">0</h2>
-  </div>
+ <div class="card">
+  <div class="symbol">▶️</div>
+  <div class="label">Ad Sessions</div>
+  <h2 id="visits">0</h2>
+ </div>
 
 </div>
 
@@ -290,16 +304,20 @@ footer{
 
 <section class="ad-box">
 
-  <div class="ad-placeholder" id="adArea">
-    <div class="ad-icon">📢</div>
-    <h3>Advertisement Space</h3>
-    <p>Advertisement will appear here.</p>
-    <small>Powered by Ad Network</small>
-  </div>
+ <div class="ad-placeholder" id="adArea">
+  <div class="ad-icon">📢</div>
+  <h3>Advertisement Space</h3>
+  <p>Ready to watch advertisements</p>
+  <small>Powered by Monetag</small>
+ </div>
 
-  <button class="primary full" id="watchBtn">
-    ▶ WATCH NOW
-  </button>
+ <button class="primary full" id="watchBtn">
+  ▶ WATCH NOW
+ </button>
+
+ <p class="notice">
+  Advertisement availability depends on the ad network.
+ </p>
 
 </section>
 
@@ -307,212 +325,362 @@ footer{
 
 <section class="card">
 
-  <p class="label">
-    Generate a unique advertisement sharing link.
-  </p>
+ <p class="label">
+  Generate a unique advertisement sharing link.
+ </p>
+
+ <br>
+
+ <button class="primary full" id="generateBtn">
+  ✨ GENERATE RANDOM LINK
+ </button>
+
+ <div id="linkResult" class="hidden">
+
+  <div class="link-box">
+   <input id="generatedLink" readonly>
+   <button class="secondary" id="copyBtn">
+    COPY
+   </button>
+  </div>
 
   <br>
 
-  <button class="primary full" id="generateBtn">
-    ✨ GENERATE RANDOM LINK
+  <button class="secondary full" id="shareBtn">
+   SHARE LINK
   </button>
 
-  <div id="linkResult" class="hidden">
+ </div>
 
-    <div class="link-box">
-      <input id="generatedLink" readonly>
-      <button class="secondary" id="copyBtn">
-        COPY
-      </button>
-    </div>
-
-    <br>
-
-    <button class="secondary full" id="shareBtn">
-      SHARE LINK
-    </button>
-
-  </div>
+ <p class="notice">
+  Anyone with this link can open the advertisement page
+  without starting a Telegram bot.
+ </p>
 
 </section>
 
 <section class="history">
-  <h3>📊 Platform Information</h3>
-  <p>
-    • Independent advertisement landing page
-  </p>
-  <p>
-    • Unique random sharing links
-  </p>
-  <p>
-    • Mobile friendly interface
-  </p>
-  <p>
-    • Simple advertisement management
-  </p>
+ <h3>📊 Platform Features</h3>
+ <p>✓ Monetag Rewarded Interstitial</p>
+ <p>✓ Monetag Rewarded Popup</p>
+ <p>✓ In-App Interstitial</p>
+ <p>✓ Independent Advertisement Links</p>
+ <p>✓ Responsive Mobile Dashboard</p>
 </section>
 
 <footer>
-  NOVA ADS © 2026 | All Rights Reserved
+ NOVA ADS © 2026 | All Rights Reserved
 </footer>
 
 </div>
 
 
-<!-- Independent Share Page -->
+<!-- INDEPENDENT SHARE PAGE -->
 
 <div id="sharePage" class="hidden">
 
-  <div class="share-card">
+ <div class="share-card">
 
-    <div class="logo">NOVA <span>ADS</span></div>
+  <div class="logo">NOVA <span>ADS</span></div>
 
-    <br>
+  <br>
 
-    <h2>Advertisement Page</h2>
+  <h2>Advertisement Page</h2>
 
-    <p style="color:#aab5d6;margin-bottom:25px">
-      Thank you for visiting. View the advertisement below.
-    </p>
+  <p style="color:#aab5d6;margin-bottom:25px">
+   Welcome! Click below to view an advertisement.
+  </p>
 
-    <div class="ad-placeholder" id="shareAd">
-      <div class="ad-icon">📢</div>
-      <h3>Advertisement Space</h3>
-      <p>Ad Network content goes here.</p>
-    </div>
-
-    <button class="primary full" id="shareWatch">
-      ▶ VIEW ADVERTISEMENT
-    </button>
-
-    <br><br>
-
-    <p style="font-size:12px;color:#7883a6">
-      Powered by Nova Ads
-    </p>
-
+  <div class="ad-placeholder" id="shareAd">
+   <div class="ad-icon">📢</div>
+   <h3>Advertisement Space</h3>
+   <p>Powered by Monetag</p>
   </div>
+
+  <button class="primary full" id="shareWatch">
+   ▶ WATCH ADVERTISEMENT
+  </button>
+
+  <p class="notice">
+   This advertisement page works independently.
+  </p>
+
+ </div>
 
 </div>
 
 
 <script>
 
-// Local dashboard statistics
+// =================================
+// NOVA ADS SYSTEM
+// =================================
+
 const getStat = key =>
-  Number(localStorage.getItem(key) || 0);
+ Number(localStorage.getItem(key)||0);
 
 const setStat = (key,value) =>
-  localStorage.setItem(key,value);
+ localStorage.setItem(key,value);
 
 function updateStats(){
-  document.getElementById("views").textContent =
-    getStat("nova_views");
 
-  document.getElementById("links").textContent =
-    getStat("nova_links");
+ document.getElementById("views").textContent =
+ getStat("nova_views");
 
-  document.getElementById("visits").textContent =
-    getStat("nova_visits");
+ document.getElementById("links").textContent =
+ getStat("nova_links");
+
+ document.getElementById("visits").textContent =
+ getStat("nova_visits");
+
 }
 
-// Check if this is an independent share link
-const params = new URLSearchParams(location.search);
-const shareId = params.get("ref");
 
-if(shareId){
+// =================================
+// MONETAG REWARDED AD SYSTEM
+// =================================
 
-  document.getElementById("dashboard")
-    .classList.add("hidden");
+async function showMonetagAd(){
 
-  document.getElementById("sharePage")
-    .classList.remove("hidden");
-
+ const buttons=[
+  document.getElementById("watchBtn"),
   document.getElementById("shareWatch")
-    .addEventListener("click",function(){
+ ];
 
-      alert("Ad network integration is required to display a real advertisement.");
+ buttons.forEach(btn=>{
+  if(btn) btn.disabled=true;
+ });
 
+ try{
+
+  if(typeof window.show_12590690 !== "function"){
+   throw new Error("Monetag SDK not loaded");
+  }
+
+  // Randomly select one of the two ad formats
+  const usePopup = Math.random() < 0.5;
+
+  if(usePopup){
+
+   await window.show_12590690("pop");
+
+  }else{
+
+   await window.show_12590690();
+
+  }
+
+  // Ad flow completed
+  setStat(
+   "nova_visits",
+   getStat("nova_visits")+1
+  );
+
+  updateStats();
+
+  alert("Advertisement session completed!");
+
+ }catch(error){
+
+  console.error("Monetag Error:",error);
+
+  alert(
+   "Advertisement is currently unavailable. Please try again later."
+  );
+
+ }finally{
+
+  buttons.forEach(btn=>{
+   if(btn) btn.disabled=false;
   });
 
+ }
+
 }
 
-// Watch advertisement
+
+// =================================
+// IN-APP INTERSTITIAL
+// =================================
+
+// Monetag automatic in-app ads.
+// Runs on page load when supported by SDK.
+
+function initializeInAppAds(){
+
+ if(typeof window.show_12590690 !== "function"){
+  console.log("Monetag SDK is not ready.");
+  return;
+ }
+
+ try{
+
+  window.show_12590690({
+   type:"inApp",
+   inAppSettings:{
+    frequency:2,
+    capping:0.1,
+    interval:30,
+    timeout:5,
+    everyPage:false
+   }
+  });
+
+ }catch(error){
+
+  console.error("In-App Ad Error:",error);
+
+ }
+
+}
+
+
+// =================================
+// WATCH BUTTON
+// =================================
+
 document.getElementById("watchBtn")
-.addEventListener("click",function(){
+.addEventListener("click",()=>{
 
-  document.getElementById("adArea")
-    .scrollIntoView({behavior:"smooth"});
-
-  document.getElementById("adArea").innerHTML =
-    "<h3>Advertisement Ready</h3><p>Connect your approved ad network to display ads.</p>";
-
-  setStat("nova_visits",getStat("nova_visits")+1);
-
-  updateStats();
+ showMonetagAd();
 
 });
 
-// Generate random link
+
+// =================================
+// GENERATE RANDOM SHARE LINK
+// =================================
+
 document.getElementById("generateBtn")
-.addEventListener("click",function(){
+.addEventListener("click",()=>{
 
-  const randomId =
-    Math.random().toString(36).substring(2,12);
+ const randomId=
+  crypto.randomUUID().replace(/-/g,"");
 
-  const link =
-    location.origin +
-    location.pathname +
-    "?ref=" + randomId;
+ const link=
+  location.origin+
+  location.pathname+
+  "?ref="+randomId;
 
-  document.getElementById("generatedLink").value=link;
+ document.getElementById("generatedLink").value=link;
 
-  document.getElementById("linkResult")
-    .classList.remove("hidden");
+ document.getElementById("linkResult")
+ .classList.remove("hidden");
 
-  setStat("nova_links",getStat("nova_links")+1);
+ setStat(
+  "nova_links",
+  getStat("nova_links")+1
+ );
 
-  updateStats();
+ updateStats();
 
 });
 
-// Copy link
+
+// =================================
+// COPY LINK
+// =================================
+
 document.getElementById("copyBtn")
 .addEventListener("click",async function(){
 
-  const input=document.getElementById("generatedLink");
+ const input=document.getElementById("generatedLink");
+
+ try{
+
+  await navigator.clipboard.writeText(input.value);
+
+  this.textContent="COPIED ✓";
+
+ }catch(error){
+
+  input.select();
+
+  document.execCommand("copy");
+
+  this.textContent="COPIED ✓";
+
+ }
+
+});
+
+
+// =================================
+// SHARE LINK
+// =================================
+
+document.getElementById("shareBtn")
+.addEventListener("click",async()=>{
+
+ const link=
+ document.getElementById("generatedLink").value;
+
+ if(navigator.share){
 
   try{
-    await navigator.clipboard.writeText(input.value);
-    this.textContent="COPIED ✓";
+
+   await navigator.share({
+    title:"Nova Ads",
+    text:"View this advertisement",
+    url:link
+   });
+
+  }catch(error){}
+
+ }else{
+
+  try{
+
+   await navigator.clipboard.writeText(link);
+
+   alert("Link copied!");
+
   }catch(error){
-    input.select();
-    document.execCommand("copy");
-    this.textContent="COPIED ✓";
+
+   alert("Please copy the link manually.");
+
   }
+
+ }
 
 });
 
-// Share link
-document.getElementById("shareBtn")
-.addEventListener("click",async function(){
 
-  const link=document.getElementById("generatedLink").value;
+// =================================
+// INDEPENDENT SHARE PAGE
+// =================================
 
-  if(navigator.share){
-    try{
-      await navigator.share({
-        title:"Nova Ads",
-        text:"View this advertisement",
-        url:link
-      });
-    }catch(error){}
-  }else{
-    await navigator.clipboard.writeText(link);
-    alert("Link copied!");
-  }
+const params=new URLSearchParams(location.search);
 
-});
+const shareId=params.get("ref");
+
+if(shareId){
+
+ document.getElementById("dashboard")
+ .classList.add("hidden");
+
+ document.getElementById("sharePage")
+ .classList.remove("hidden");
+
+ document.title="Nova Ads - Advertisement";
+
+ document.getElementById("shareWatch")
+ .addEventListener("click",()=>{
+
+  showMonetagAd();
+
+ });
+
+}else{
+
+ initializeInAppAds();
+
+}
+
+
+// =================================
+// START DASHBOARD
+// =================================
 
 updateStats();
 
